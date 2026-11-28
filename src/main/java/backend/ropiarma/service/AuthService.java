@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import backend.ropiarma.models.dto.AuthResponse;
 import backend.ropiarma.models.dto.LoginRequest;
+import backend.ropiarma.models.dto.RegistroRequest;
 import backend.ropiarma.models.entities.Usuario;
 import backend.ropiarma.repository.UsuarioRepository;
 import backend.ropiarma.security.JwtService;
@@ -22,19 +23,20 @@ public class AuthService {
     @Autowired
     private JwtService jwtService;
 
-    // devuelve false si el username ya existe
-    public boolean registrar(LoginRequest request){
+        public boolean registrar(RegistroRequest request){
         if (usuarioRepository.existsByUsername(request.getUsername())) {
             return false;
         }
         Usuario usuario = new Usuario();
+        usuario.setNombre(request.getNombre());
+        usuario.setApellido(request.getApellido());
         usuario.setUsername(request.getUsername());
         usuario.setPassword(passwordEncoder.encode(request.getPassword()));
+        usuario.setRol("USER");
         usuarioRepository.save(usuario);
         return true;
     }
 
-    // devuelve null si las credenciales no son validas
     public AuthResponse login(LoginRequest request){
         Usuario usuario = usuarioRepository.findByUsername(request.getUsername()).orElse(null);
         if (usuario == null || !passwordEncoder.matches(request.getPassword(), usuario.getPassword())) {
@@ -43,5 +45,4 @@ public class AuthService {
         String token = jwtService.generarToken(usuario.getUsername());
         return new AuthResponse(token, "Bearer", jwtService.getExpiracionSegundos());
     }
-
 }

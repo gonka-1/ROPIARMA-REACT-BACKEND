@@ -17,16 +17,20 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idUsuario; 
 
+    @Column(nullable = false, unique = true)
+    private String username;
+
     @Column(nullable = false)
-    private String nombre, apellido, email, password, rol;
+    private String password;
 
-    public String getUsername() {
-    return email;
-    }
+    @Column(nullable = false)
+    private String nombre;
 
-    public void setUsername(String username) {
-    this.email = username;
-    }
+    @Column(nullable = false)
+    private String apellido;
+
+    @Column(nullable = false)
+    private String rol;
 
     
 }

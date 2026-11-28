@@ -13,8 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import backend.ropiarma.models.dto.AuthResponse;
 import backend.ropiarma.models.dto.LoginRequest;
+import backend.ropiarma.models.dto.RegistroRequest;
 import backend.ropiarma.service.AuthService;
-
 
 @CrossOrigin(origins = "*")
 @RequestMapping("/api/auth")
@@ -24,9 +24,15 @@ public class AuthController {
     @Autowired
     private AuthService authService;
 
-
     @PostMapping("/registro")
-    public ResponseEntity<Map<String, String>> registrar(@RequestBody LoginRequest request){
+    public ResponseEntity<?> registrar(@RequestBody RegistroRequest request){
+        if (request.getNombre() == null || request.getNombre().isBlank()
+                || request.getApellido() == null || request.getApellido().isBlank()
+                || request.getUsername() == null || request.getUsername().isBlank()
+                || request.getPassword() == null || request.getPassword().isBlank()) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body(Map.of("mensaje", "Faltan datos obligatorios"));
+        }
         if (!authService.registrar(request)) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("mensaje", "El usuario ya existe"));
         }
@@ -41,6 +47,4 @@ public class AuthController {
         }
         return ResponseEntity.ok(respuesta);
     }
-
-
 }
