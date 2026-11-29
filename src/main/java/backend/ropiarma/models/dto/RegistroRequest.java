@@ -6,6 +6,7 @@ import lombok.Data;
 public class RegistroRequest {
     private String nombre;
     private String apellido;
+    private String rut;
     private String email;
     private String password;
     private String rol;

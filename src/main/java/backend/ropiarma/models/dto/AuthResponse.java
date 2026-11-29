@@ -8,8 +8,15 @@ import lombok.Data;
 public class AuthResponse {
     private String token;
     private String tipo;
-    // segundos que dura el token
     private long expiraEn;
     private String rol;
     private String nombre;
+    private String apellido;
+    private String email;
+    private String telefono;
+    private String calle;
+    private String numeracion;
+    private String comuna;
+    private String ciudad;
+    private String region;
 }

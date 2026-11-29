@@ -60,6 +60,7 @@ public class UsuarioService {
             if (datos.getRut() != null) u.setRut(datos.getRut());
             if (datos.getCargo() != null) u.setCargo(datos.getCargo());
             if (datos.getEstado() != null) u.setEstado(datos.getEstado());
+            if (datos.getRut() != null) u.setRut(datos.getRut());
             return usuarioRepository.save(u);
         });
     }

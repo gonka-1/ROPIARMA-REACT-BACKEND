@@ -30,6 +30,7 @@ public class AuthService {
         Usuario usuario = new Usuario();
         usuario.setNombre(request.getNombre());
         usuario.setApellido(request.getApellido());
+        usuario.setRut(request.getRut());
         usuario.setEmail(request.getEmail());
         usuario.setPassword(passwordEncoder.encode(request.getPassword()));
         usuario.setTelefono(request.getTelefono());
@@ -50,6 +51,20 @@ public class AuthService {
             return null;
         }
         String token = jwtService.generarToken(usuario.getEmail());
-        return new AuthResponse(token, "Bearer", jwtService.getExpiracionSegundos(), usuario.getRol(), usuario.getNombre());
+        return new AuthResponse(
+            token,
+            "Bearer",
+            jwtService.getExpiracionSegundos(),
+            usuario.getRol(),
+            usuario.getNombre(),
+            usuario.getApellido(),
+            usuario.getEmail(),
+            usuario.getTelefono(),
+            usuario.getCalle(),
+            usuario.getNumeracion(),
+            usuario.getComuna(),
+            usuario.getCiudad(),
+            usuario.getRegion()
+        );
     }
 }
