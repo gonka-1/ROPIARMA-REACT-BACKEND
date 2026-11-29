@@ -23,7 +23,7 @@ public class AuthService {
     @Autowired
     private JwtService jwtService;
 
-        public boolean registrar(RegistroRequest request){
+    public boolean registrar(RegistroRequest request) {
         if (usuarioRepository.existsByEmail(request.getEmail())) {
             return false;
         }
@@ -32,12 +32,19 @@ public class AuthService {
         usuario.setApellido(request.getApellido());
         usuario.setEmail(request.getEmail());
         usuario.setPassword(passwordEncoder.encode(request.getPassword()));
+        usuario.setTelefono(request.getTelefono());
+        usuario.setCalle(request.getCalle());
+        usuario.setNumeracion(request.getNumeracion());
+        usuario.setComuna(request.getComuna());
+        usuario.setCiudad(request.getCiudad());
+        usuario.setRegion(request.getRegion());
         usuario.setRol("CLIENTE");
+        
         usuarioRepository.save(usuario);
         return true;
     }
 
-    public AuthResponse login(LoginRequest request){
+    public AuthResponse login(LoginRequest request) {
         Usuario usuario = usuarioRepository.findByEmail(request.getEmail()).orElse(null);
         if (usuario == null || !passwordEncoder.matches(request.getPassword(), usuario.getPassword())) {
             return null;

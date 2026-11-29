@@ -38,7 +38,7 @@ public class Usuario {
 
     @Column(nullable = true)
     private String region;
-
+    
     // --- Campos adicionales para Empleados ---
     @Column(nullable = true)
     private String rut;
@@ -48,4 +48,17 @@ public class Usuario {
 
     @Column(nullable = true)
     private String estado;
+    
+    @Column(nullable = true)
+    private String calle;
+
+    @Column(nullable = true)
+    private String numeracion;
+
+    @Column(nullable = true)
+    private String comuna;
+
+    @Column(nullable = true)
+    private String ciudad;
+  
 }
