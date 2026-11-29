@@ -28,6 +28,9 @@ public class Producto {
     @Column (nullable = false)
     private int stock;
 
+    private String unidad;   // 'KG', 'Lt', 'Frasco'
+    private String imagen;   // '/imagenes/manzana fuji.jpg'
+
     @ManyToOne 
     @JoinColumn (name = "idCategoria", nullable = false)
     private Categoria categoria;
