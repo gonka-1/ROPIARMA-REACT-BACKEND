@@ -24,11 +24,11 @@ public class JwtService {
         this.expiracionMinutos = expiracionMinutos;
     }
 
-    public String generarToken(String username){
+    public String generarToken(String email){
         Date ahora = new Date();
         Date expiracion = new Date(ahora.getTime() + getExpiracionSegundos() * 1000);
         return Jwts.builder()
-                .subject(username)
+                .subject(email)
                 .issuedAt(ahora)
                 .expiration(expiracion)
                 .signWith(key)

@@ -10,4 +10,6 @@ public class AuthResponse {
     private String tipo;
     // segundos que dura el token
     private long expiraEn;
+    private String rol;
+    private String nombre;
 }

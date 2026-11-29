@@ -31,11 +31,11 @@ public class JwtFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String header = request.getHeader("Authorization");
         if (header != null && header.startsWith("Bearer ")) {
-            String username = jwtService.validarToken(header.substring(7));
-            if (username != null) {
-                usuarioRepository.findByUsername(username).ifPresent(usuario -> {
+            String email = jwtService.validarToken(header.substring(7));
+            if (email != null) {
+                usuarioRepository.findByEmail(email).ifPresent(usuario -> {
                     UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
-                            usuario.getUsername(),
+                            usuario.getEmail(),
                             null,
                             List.of(new SimpleGrantedAuthority("ROLE_" + usuario.getRol())));
                     SecurityContextHolder.getContext().setAuthentication(auth);

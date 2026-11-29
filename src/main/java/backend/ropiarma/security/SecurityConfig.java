@@ -63,9 +63,9 @@ public class SecurityConfig {
     // evita que Spring cree un usuario en memoria con password generada
     @Bean
     public UserDetailsService userDetailsService(UsuarioRepository usuarioRepository){
-        return username -> usuarioRepository.findByUsername(username)
-                .map(u -> User.withUsername(u.getUsername()).password(u.getPassword()).build())
-                .orElseThrow(() -> new UsernameNotFoundException(username));
+        return email -> usuarioRepository.findByEmail(email)
+                .map(u -> User.withUsername(u.getEmail()).password(u.getPassword()).build())
+                .orElseThrow(() -> new UsernameNotFoundException(email));
     }
 
     // CORS para todos los endpoints: cualquier origen, metodo y header

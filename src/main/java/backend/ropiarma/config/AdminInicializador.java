@@ -18,21 +18,21 @@ public class AdminInicializador implements CommandLineRunner {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @Value("${admin.username:admin}")
-    private String adminUsername;
+    @Value("${admin.email:admin@huertohogar.cl}")
+    private String adminEmail;
 
     @Value("${admin.password}")
     private String adminPassword;
 
     @Override
     public void run(String... args) {
-        if (usuarioRepository.existsByUsername(adminUsername)) {
+        if (usuarioRepository.existsByEmail(adminEmail)) {
             return;
         }
         Usuario admin = new Usuario();
         admin.setNombre("Admin");
         admin.setApellido("Sistema");
-        admin.setUsername(adminUsername);
+        admin.setEmail(adminEmail);
         admin.setPassword(passwordEncoder.encode(adminPassword));
         admin.setRol("ADMIN");
         usuarioRepository.save(admin);

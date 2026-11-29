@@ -28,7 +28,7 @@ public class AuthController {
     public ResponseEntity<?> registrar(@RequestBody RegistroRequest request){
         if (request.getNombre() == null || request.getNombre().isBlank()
                 || request.getApellido() == null || request.getApellido().isBlank()
-                || request.getUsername() == null || request.getUsername().isBlank()
+                || request.getEmail() == null || request.getEmail().isBlank()
                 || request.getPassword() == null || request.getPassword().isBlank()) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(Map.of("mensaje", "Faltan datos obligatorios"));

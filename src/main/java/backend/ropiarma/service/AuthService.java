@@ -24,25 +24,25 @@ public class AuthService {
     private JwtService jwtService;
 
         public boolean registrar(RegistroRequest request){
-        if (usuarioRepository.existsByUsername(request.getUsername())) {
+        if (usuarioRepository.existsByEmail(request.getEmail())) {
             return false;
         }
         Usuario usuario = new Usuario();
         usuario.setNombre(request.getNombre());
         usuario.setApellido(request.getApellido());
-        usuario.setUsername(request.getUsername());
+        usuario.setEmail(request.getEmail());
         usuario.setPassword(passwordEncoder.encode(request.getPassword()));
-        usuario.setRol("USER");
+        usuario.setRol("CLIENTE");
         usuarioRepository.save(usuario);
         return true;
     }
 
     public AuthResponse login(LoginRequest request){
-        Usuario usuario = usuarioRepository.findByUsername(request.getUsername()).orElse(null);
+        Usuario usuario = usuarioRepository.findByEmail(request.getEmail()).orElse(null);
         if (usuario == null || !passwordEncoder.matches(request.getPassword(), usuario.getPassword())) {
             return null;
         }
-        String token = jwtService.generarToken(usuario.getUsername());
-        return new AuthResponse(token, "Bearer", jwtService.getExpiracionSegundos());
+        String token = jwtService.generarToken(usuario.getEmail());
+        return new AuthResponse(token, "Bearer", jwtService.getExpiracionSegundos(), usuario.getRol(), usuario.getNombre());
     }
 }
