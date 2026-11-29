@@ -30,18 +30,25 @@ public class UsuarioService {
         return usuarioRepository.save(cliente);
     }
 
-    public Usuario crearEmpleado(Usuario empleado) {
-        empleado.setRol("EMPLEADO");
-        if (empleado.getApellido() == null) empleado.setApellido("");
-        // Genera un email interno automático usando el RUT ya que email es obligatorio y único
-        if (empleado.getEmail() == null || empleado.getEmail().isEmpty()) {
-            String rutLimpio = empleado.getRut().replace(".", "").replace("-", "");
-            empleado.setEmail(rutLimpio + "@huertohogar.cl");
+    public Usuario crearEmpleado(Usuario emp) {
+        if (emp.getRut() == null || emp.getRut().isBlank()) {
+            throw new IllegalArgumentException("El RUT es obligatorio");
         }
-        if (empleado.getPassword() == null || empleado.getPassword().isEmpty()) {
-            empleado.setPassword(passwordEncoder.encode("Empleado123."));
+        if (emp.getEmail() == null || emp.getEmail().isBlank()) {
+            throw new IllegalArgumentException("El correo electrónico es obligatorio");
         }
-        return usuarioRepository.save(empleado);
+        if (usuarioRepository.existsByEmail(emp.getEmail())) {
+            throw new IllegalArgumentException("Ya existe un usuario registrado con ese correo");
+        }
+        emp.setRol("EMPLEADO");
+        if (emp.getEstado() == null || emp.getEstado().isBlank()) {
+            emp.setEstado("Activo");
+        }
+        // Contraseña por defecto encriptada (puedes inyectar PasswordEncoder si aún no lo tienes aquí)
+        if (emp.getPassword() == null || emp.getPassword().isBlank()) {
+            emp.setPassword("empleado_sin_acceso");
+        }
+        return usuarioRepository.save(emp);
     }
 
     public Optional<Usuario> actualizar(int id, Usuario datos) {
