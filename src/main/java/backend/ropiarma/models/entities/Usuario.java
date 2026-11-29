@@ -8,14 +8,14 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.Data;
 
-@Entity 
-@Data 
-@Table (name = "usuario")
+@Entity
+@Data
+@Table(name = "usuario")
 public class Usuario {
 
-    @Id 
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int idUsuario; 
+    private int idUsuario;
 
     @Column(nullable = false, unique = true)
     private String email;
@@ -32,5 +32,20 @@ public class Usuario {
     @Column(nullable = false)
     private String rol;
 
-    
+    // --- Campos adicionales para Clientes ---
+    @Column(nullable = true)
+    private String telefono;
+
+    @Column(nullable = true)
+    private String region;
+
+    // --- Campos adicionales para Empleados ---
+    @Column(nullable = true)
+    private String rut;
+
+    @Column(nullable = true)
+    private String cargo;
+
+    @Column(nullable = true)
+    private String estado;
 }
