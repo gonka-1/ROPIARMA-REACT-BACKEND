@@ -19,4 +19,5 @@ public class AuthResponse {
     private String comuna;
     private String ciudad;
     private String region;
+    private int idUsuario;
 }

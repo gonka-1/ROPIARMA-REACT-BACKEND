@@ -2,14 +2,21 @@ package backend.ropiarma.controller;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import backend.ropiarma.models.entities.Usuario;
 import backend.ropiarma.service.UsuarioService;
+import java.util.Map;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 
 @RestController
 @RequestMapping("/api/usuarios")
 @CrossOrigin(origins = "*")
+@PreAuthorize("hasRole('ADMIN')")
 public class UsuarioController {
 
     @Autowired
@@ -46,9 +53,14 @@ public class UsuarioController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable int id) {
-        return usuarioService.eliminar(id) 
-                ? ResponseEntity.noContent().build() 
-                : ResponseEntity.notFound().build();
+    public ResponseEntity<?> eliminar(@PathVariable int id) {
+        try {
+            return usuarioService.eliminar(id)
+                    ? ResponseEntity.noContent().build()
+                    : ResponseEntity.notFound().build();
+        } catch (DataIntegrityViolationException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("mensaje", "El cliente tiene compras, reseñas o ubicaciones asociadas"));
+        }
     }
 }

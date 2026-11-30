@@ -5,8 +5,13 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import backend.ropiarma.models.entities.Carrito;
 import backend.ropiarma.models.entities.Usuario;
 import backend.ropiarma.repository.UsuarioRepository;
+
+import org.springframework.transaction.annotation.Transactional;
+import backend.ropiarma.models.entities.Carrito;
 
 @Service
 public class UsuarioService {
@@ -16,6 +21,9 @@ public class UsuarioService {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private CarritoService carritoService;
 
     public List<Usuario> listarPorRol(String rol) {
         return usuarioRepository.findByRol(rol);
@@ -65,11 +73,16 @@ public class UsuarioService {
         });
     }
 
-    public boolean eliminar(int id) {
-        if (usuarioRepository.existsById(id)) {
+        @Transactional
+        public boolean eliminar(int id) {
+            if (!usuarioRepository.existsById(id)) {
+                return false;
+            }
+            for (Carrito c : carritoService.listarPorUsuario(id)) {
+                carritoService.eliminar(c.getIdCarrito());
+            }
             usuarioRepository.deleteById(id);
+            usuarioRepository.flush();
             return true;
         }
-        return false;
-    }
 }

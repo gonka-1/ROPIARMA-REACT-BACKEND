@@ -64,7 +64,8 @@ public class AuthService {
             usuario.getNumeracion(),
             usuario.getComuna(),
             usuario.getCiudad(),
-            usuario.getRegion()
+            usuario.getRegion(),
+            usuario.getIdUsuario()
         );
     }
 }
